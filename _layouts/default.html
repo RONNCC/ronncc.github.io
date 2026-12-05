@@ -48,7 +48,14 @@
     <div class="wrapper-footer">
       <div class="container">
         <footer class="footer">
-          {% include svg-icons.html %}
+          <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }} &mdash; {{ site.description }}</span>
+          <div class="footer-end">
+            {% include svg-icons.html %}
+            <nav>
+              <a href="{{ site.baseurl }}/">Blog</a>
+              <a href="{{ site.baseurl }}/about">About</a>
+            </nav>
+          </div>
         </footer>
       </div>
     </div>
