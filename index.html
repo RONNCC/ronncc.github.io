@@ -3,8 +3,8 @@ layout: default
 ---
 
 <div class="category-grid">
-  <section class="category-card">
-    <h2 id="Tools">Tools</h2>
+  <section class="category-card tint-tools">
+    <div class="card-head"><h2 id="Tools">Tools</h2><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></div>
     <ul class="post-list">
       <li><a href="/ronnie-experiments/">Experiments &amp; Visualizations</a></li>
       <li><a href="{{ site.baseurl }}/photoaging-visualizer/">Photoaging Visualizer</a></li>
@@ -40,8 +40,13 @@ layout: default
       {% endunless %}
       {% assign pages_list = pages_list | sort: 'date' | reverse %}
       {% if pages_list.size > 0 %}
-      <section class="category-card">
-        <h2 id="{{ cat }}">{{ cat | capitalize }}</h2>
+      {% assign tint = cat | downcase | replace: " ", "-" %}
+      <section class="category-card tint-{{ tint }}">
+        <div class="card-head">
+          <h2 id="{{ cat }}">{{ cat | capitalize }}</h2>
+          {% if cat == '2026' %}<span class="badge">Archive</span>{% endif %}
+          {% include card-icon.html cat=cat %}
+        </div>
         <ul class="post-list">
           {% if cat == '2026' %}
             <li><a href="{{ site.baseurl }}/guides/">Guides</a></li>
