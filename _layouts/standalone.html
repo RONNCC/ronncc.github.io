@@ -1,3 +1,3 @@
 ---
 ---
-{% capture ga %}{% include analytics.html %}</head>{% endcapture %}{{ content | replace: "</head>", ga }}
+{% capture ga %}{% include analytics.html %}</head>{% endcapture %}{% capture sh %}{% include security-headers.html %}</head>{% endcapture %}{{ content | replace: "</head>", sh | replace: "</head>", ga }}

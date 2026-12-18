@@ -1,0 +1,16 @@
+<!-- GitHub Pages serves static files and sends no security headers, and one
+     `http-equiv` can only set one policy, so each is its own meta tag.
+     Browser support differs: CSP and Referrer-Policy work from meta, while
+     X-Frame-Options, X-Content-Type-Options and Permissions-Policy are only
+     honored as real HTTP headers (kept here as a fallback for any proxy).
+     CSP notes: 'unsafe-inline' stays because analytics, inline page scripts
+     and inline styles depend on it; 'wasm-unsafe-eval' and blob: workers are
+     for the ffmpeg wasm tool in apps/website-utils; photoaging-visualizer/ is
+     the separately built Vite app; fonts.googleapis.com only serves the
+     stylesheet, fonts.gstatic.com the font files; Disqus loads comment
+     widgets on post pages. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://unpkg.com https://cdn.jsdelivr.net https://davidmegginson.github.io https://*.disqus.com https://*.disquscdn.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://*.disquscdn.com; img-src 'self' data: blob: https://www.google-analytics.com https://upload.wikimedia.org https://i.imgur.com https://*.tile.openstreetmap.org https://unpkg.com https://cdn.jsdelivr.net https://fastly.jsdelivr.net https://*.githubusercontent.com https://*.disqus.com https://*.disquscdn.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://stats.g.doubleclick.net https://api.github.com https://cdn.jsdelivr.net https://unpkg.com https://davidmegginson.github.io https://*.disqus.com; frame-src 'self' https://disqus.com https://*.disqus.com; form-action 'self' https://*.disqus.com">
+<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">

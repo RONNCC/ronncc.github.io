@@ -9,7 +9,7 @@ permalink: /fifa2026/
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FIFA 2026 — World Cup Snapshot</title>
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+<script defer src="/js/vendor/alpine-3.14.8.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -616,7 +616,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx)
               </div>
             </template>
           </div>
-          <p class="form-source" x-show="m.resultSource"><span>Scores: </span><a :href="m.resultSource" target="_blank" rel="noreferrer" x-text="m.resultSourceLabel"></a><span> · retrieved Jul 17, 2026.</span></p>
+          <p class="form-source" x-show="m.resultSource"><span>Scores: </span><a :href="m.resultSource" target="_blank" rel="noopener noreferrer" x-text="m.resultSourceLabel"></a><span> · retrieved Jul 17, 2026.</span></p>
         </div>
         <div class="msec">
           <div class="msec-h">Tactical matchup</div>
