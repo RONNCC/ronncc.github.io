@@ -428,6 +428,16 @@ permalink: /sandwich-spots/
      schedule:{0:[[660,1200]], 1:[[660,1200]], 2:[[660,1230]], 3:[[660,1230]], 4:[[660,1230]], 5:[[660,1230]], 6:[[660,1230]]},
      links:[{t:'Yelp',u:'https://www.yelp.com/biz/guerrero-market-and-deli-san-francisco'},
             {t:'Directions',u:'https://www.google.com/maps/search/?api=1&query=Guerrero+Market+and+Deli+701+Guerrero+St+San+Francisco+CA+94110'}]}
+
+
+    {key:'freddies', name:'Freddie\'s Sandwiches', nb:'North Beach', lat:37.8051883, lng:-122.4103007,
+     defaultStatus:'notyet', drink:'Albacore sandwich',
+     note:'Official menu highlights its Albacore sandwich.',
+     addr:'300 Francisco St, San Francisco, CA 94133',
+     hoursStr:'Mon–Wed 7:30 AM – 4:00 PM, Thu 7:30 AM – 3:00 PM, Fri 7:30 AM – 4:00 PM, Sat 8:30 AM – 4:00 PM (Closed Sun)',
+     schedule:{0:[], 1:[[450,960]], 2:[[450,960]], 3:[[450,960]], 4:[[450,900]], 5:[[450,960]], 6:[[510,960]]},
+     links:[{t:'Official site',u:'https://freddiessandwiches.com/'},
+            {t:'Google Maps',u:'https://www.google.com/maps/search/?api=1&query=Freddie%27s+Sandwiches&query_place_id=ChIJc6Kx8PqAhYARAtARg_MZLwE'}]}
   ];
 
   /* ── Visited status ──
