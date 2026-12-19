@@ -427,7 +427,7 @@ permalink: /sandwich-spots/
      hoursStr:'Mon 11:00 AM – 8:00 PM, Tue–Sat 11:00 AM – 8:30 PM, Sun 11:00 AM – 8:00 PM',
      schedule:{0:[[660,1200]], 1:[[660,1200]], 2:[[660,1230]], 3:[[660,1230]], 4:[[660,1230]], 5:[[660,1230]], 6:[[660,1230]]},
      links:[{t:'Yelp',u:'https://www.yelp.com/biz/guerrero-market-and-deli-san-francisco'},
-            {t:'Directions',u:'https://www.google.com/maps/search/?api=1&query=Guerrero+Market+and+Deli+701+Guerrero+St+San+Francisco+CA+94110'}]}
+            {t:'Directions',u:'https://www.google.com/maps/search/?api=1&query=Guerrero+Market+and+Deli+701+Guerrero+St+San+Francisco+CA+94110'}]},
 
 
     {key:'freddies', name:'Freddie\'s Sandwiches', nb:'North Beach', lat:37.8051883, lng:-122.4103007,
