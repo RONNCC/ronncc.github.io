@@ -1,0 +1,32 @@
+name: Check Civilization Readers
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "civilizations/**"
+      - "scripts/civilizations-qa/**"
+      - "script/check-civilizations.sh"
+      - ".github/workflows/check-civilizations.yml"
+  pull_request:
+    paths:
+      - "civilizations/**"
+      - "scripts/civilizations-qa/**"
+      - "script/check-civilizations.sh"
+      - ".github/workflows/check-civilizations.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-civilizations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Civilization Readers browser suite
+        run: bash script/check-civilizations.sh

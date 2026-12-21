@@ -48,10 +48,3 @@ if [ "$fail" -ne 0 ]; then exit "$fail"; fi
 # Exercise guide search, the sandwich map configuration, and the gist-backed
 # visited-status loader on every CI run.
 node --test scripts/coffee-guide-search.test.js scripts/sandwich-map.test.js scripts/visited-status.test.js
-
-# The same standalone HTML shells also need a browser regression gate. Keep the
-# local analytics guard lightweight; the existing CI workflows run the complete
-# three-engine Civilization Readers suite before a PR/deployment can pass.
-if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
-  bash script/check-civilizations.sh
-fi
