@@ -1,7 +1,6 @@
 ---
 published: true
 categories:
-  - Misc
   - Talks
 ---
 # HTPS Keynote
