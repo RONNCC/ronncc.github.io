@@ -355,13 +355,40 @@ permalink: /apps/website-utils/tool4.html
 
       // ---- result actions --------------------------------------------------
 
+      // ClipboardItem.write rejects in Safari/Firefox and in non-secure
+      // contexts; fall back to copying a selected image (legacy path).
+      function copyViaSelection() {
+        var host = document.createElement("div");
+        host.contentEditable = "true";
+        host.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        var img = document.createElement("img");
+        img.src = el.preview.src;
+        host.appendChild(img);
+        document.body.appendChild(host);
+        var ok = false;
+        try {
+          host.focus();
+          document.execCommand("selectAll", false, null);
+          ok = document.execCommand("copy");
+        } catch (e) { ok = false; }
+        if (host.parentNode) host.parentNode.removeChild(host);
+        try { el.copy.focus({ preventScroll: true }); } catch (e) { el.copy.focus(); }
+        return ok;
+      }
+
       el.copy.addEventListener("click", function () {
         if (!outBlob) return;
-        navigator.clipboard.write([new ClipboardItem({ [outBlob.type]: outBlob })]).then(function () {
+        function done() {
           showToast("Image copied! Paste into Google Voice with \u2318/Ctrl + V.", "success");
-        }).catch(function () {
+        }
+        function fallback() {
+          if (copyViaSelection()) { done(); return; }
           showToast("Copy blocked by the browser. Use the download button instead.", "error");
-        });
+        }
+        try {
+          if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) { fallback(); return; }
+          navigator.clipboard.write([new ClipboardItem({ [outBlob.type]: outBlob })]).then(done, fallback);
+        } catch (e) { fallback(); }
       });
 
       el.download.addEventListener("click", function () {
