@@ -81,4 +81,3 @@ exclude:
   - CNAME
   - scripts
   - vendor
-  - apps/photoaging-visualizer

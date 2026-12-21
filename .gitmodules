@@ -1,3 +1,0 @@
-[submodule "apps/photoaging-visualizer"]
-	path = apps/photoaging-visualizer
-	url = git@github.com:RONNCC/photoaging-visualizer.git
