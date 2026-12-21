@@ -249,7 +249,7 @@ test("the YAML is the only place visited marks live — no localStorage, toggles
 });
 
 test("spot keys are unique and look like YAML-friendly identifiers", () => {
-  for (const [name, page, expectedCount] of [["sandwich", SANDWICH_PAGE, 21], ["hot chocolate", HOT_CHOCOLATE_PAGE, 11]]) {
+  for (const [name, page, expectedCount] of [["sandwich", SANDWICH_PAGE, 22], ["hot chocolate", HOT_CHOCOLATE_PAGE, 11]]) {
     const keys = spotKeys(page);
     assert.equal(keys.length, expectedCount, `${name}: ${expectedCount} spots`);
     assert.equal(new Set(keys).size, keys.length, `${name}: keys are unique`);
@@ -272,7 +272,7 @@ test("data/sf-spots-visited-status.yml covers every spot key in both posts (and 
 
 test("every spot keeps a fallback status for when the YAML is unreachable", () => {
   const sandwiches = inlineScript(SANDWICH_PAGE).match(/defaultStatus:'(visited|notyet)'/g) || [];
-  assert.equal(sandwiches.length, 21);
+  assert.equal(sandwiches.length, 22);
   const hotChocolate = inlineScript(HOT_CHOCOLATE_PAGE).match(/\bstatus:'(visited|notyet|unknown)'/g) || [];
   assert.equal(hotChocolate.length, 11);
 });

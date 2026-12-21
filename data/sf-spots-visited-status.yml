@@ -49,6 +49,7 @@ sandwiches:
   kp49:               visited   # KP49 — Union Square
   arguellomarket:     notyet    # Arguello Market — Richmond
   guerreromarket:     visited   # Guerrero Market & Deli — Mission
+  freddies:           notyet    # Freddie's Sandwiches — North Beach
 
 # ── Hot Chocolate Spots in SF  (/hot-chocolate/)
 #    allowed values: visited | notyet | unknown
