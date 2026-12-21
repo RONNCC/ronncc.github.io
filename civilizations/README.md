@@ -147,14 +147,7 @@ entry pointing at your area ids.
 > Note: bump the `CACHE` version in `sw.js` when you change content — and add any new HTML
 > file to its `ASSETS` list — so returning visitors get fresh data.
 
-## Responsive regression checks
-
-See [`scripts/civilizations-qa/README.md`](../scripts/civilizations-qa/README.md).
-The suite covers all 13 shells, all 53 readers, seven viewport sizes, both themes,
-keyboard/map/graph/search interactions, anchors, accessibility, print, and offline
-cache upgrades. The existing CI validation script runs Chromium, Firefox, and
-WebKit before PR/deployment checks pass. After deployment, dispatch the existing
-validation workflow to repeat the audit against the live site.
+## Offline cache
 
 The offline cache is versioned as one complete release. Bump `CACHE` after edits
 and keep `ASSETS` complete. Only `civ-readers-*` caches may be cleaned up; other
