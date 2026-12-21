@@ -201,7 +201,7 @@ img {
   width: 38px;
   height: 38px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 6px;
 
   img {
     display: block;
@@ -321,7 +321,7 @@ nav {
 
 .category-grid {
   columns: 1;
-  column-gap: 1rem;
+  column-gap: 1.15rem;
   padding-top: 0.5rem;
 
   @media screen and (min-width: 641px) {
@@ -336,25 +336,28 @@ nav {
 .category-card {
   --tint: #fff;
   break-inside: avoid;
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
   background: var(--tint);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
-  padding: 1.1rem 1.3rem 1.2rem;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem 1.05rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
 
-  &.tint-tools { --tint: #ece6f1; }
-  &.tint-2026 { --tint: #e3e8e3; }
-  &.tint-talks { --tint: #f2e5dc; }
-  &.tint-class { --tint: #f2eeea; }
-  &.tint-reading-papers { --tint: #ede6ef; }
+  &.tint-tools { --tint: #f1edf6; }
+  &.tint-2026 { --tint: #eaf0eb; }
+  &.tint-talks { --tint: #f7ece4; }
+  &.tint-class { --tint: #f3efeb; }
+  &.tint-reading-papers { --tint: #e9f0f6; }
+  &.tint-books { --tint: #f7f2e4; }
+  &.tint-storage-systems { --tint: #e9f2f0; }
 
   .card-head {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     padding-bottom: 0.65rem;
-    margin-bottom: 0.8rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 0.55rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
   }
 
   h2 {
@@ -362,8 +365,10 @@ nav {
     margin: 0;
     font-family: $serif;
     font-weight: 400;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
     line-height: 1.3;
+    color: $darkerGray;
   }
 
   .card-icon {
@@ -371,32 +376,49 @@ nav {
     height: 15px;
     flex-shrink: 0;
     color: $darkGray;
+    opacity: 0.55;
   }
 
   .badge {
     font-size: 0.65rem;
+    font-weight: 500;
     line-height: 1;
     padding: 0.28rem 0.6rem;
     border-radius: 999px;
-    background: #fff;
-    color: $gray;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    color: #555;
   }
 
   .post-list {
     li {
-      padding: 0.3rem 0;
-      line-height: 1.5;
+      padding: 0.06rem 0;
+      line-height: 1.45;
     }
 
     a {
+      display: block;
+      padding: 0.34rem 0.55rem;
+      margin: 0 -0.55rem;
+      border-radius: 6px;
       color: $darkGray;
-      font-size: 0.82rem;
-      text-decoration: underline;
-      text-decoration-color: rgba(0, 0, 0, 0.22);
-      text-underline-offset: 3px;
+      font-size: 0.86rem;
+      line-height: 1.42;
+      text-decoration: none;
+      transition: background-color 0.12s ease, color 0.12s ease;
 
-      &:hover {
-        text-decoration-color: currentColor;
+      &:hover, &:focus-visible {
+        background: rgba(0, 0, 0, 0.045);
+        color: #111;
+        text-decoration: none;
+      }
+
+      &:active {
+        background: rgba(0, 0, 0, 0.075);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
       }
     }
   }
