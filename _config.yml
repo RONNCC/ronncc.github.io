@@ -36,7 +36,7 @@ footer-links:
 
 # Enter your Disqus shortname (not your username) to enable commenting on posts
 # You can find your shortname on the Settings page of your Disqus account
-disqus: sghose
+disqus:
 
 # Enter your Google Analytics web tracking code (e.g. G-XXXXXXXXXX) to activate tracking
 google_analytics: G-WL390Z0Q0Y
