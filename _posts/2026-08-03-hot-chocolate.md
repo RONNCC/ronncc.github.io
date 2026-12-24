@@ -311,8 +311,10 @@ redirect_from: /2026/hot-chocolate
 
   /* ── map setup ── */
   var map = L.map('hcMap',{zoomControl:true}).setView([37.784, -122.425], 13);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-    attribution:'&copy; OpenStreetMap &copy; CARTO'
+  // Standard OpenStreetMap tiles need no API key; keep attribution visible.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom: 19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   var STATUS_COLOR = {visited:'#4caf50', notyet:'#ff9800', unknown:'#999'};

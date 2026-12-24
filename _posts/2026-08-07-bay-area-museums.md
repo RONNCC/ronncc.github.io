@@ -657,8 +657,10 @@ redirect_from: /2026/museums
   function setupMap(){
     var center = METRO_CENTER[filters.metro] || METRO_CENTER['NYC'];
     map = L.map('msMap', {zoomControl:true}).setView([center.lat, center.lng], center.zoom);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution:'&copy; OpenStreetMap &copy; CARTO'
+    // Standard OpenStreetMap tiles need no API key; keep attribution visible.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     MUSEUMS.forEach(function(m){
       var mk = L.marker([m.lat, m.lng], {icon: L.divIcon({className:'ms-pin', html:pinHTML(m), iconSize:[26,38], iconAnchor:[13,38], popupAnchor:[0,-34]})}).addTo(map);

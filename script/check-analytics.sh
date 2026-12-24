@@ -45,6 +45,6 @@ if [ "$fail" -eq 0 ]; then
 fi
 if [ "$fail" -ne 0 ]; then exit "$fail"; fi
 
-# Exercise guide search, the sandwich map configuration, and the gist-backed
+# Exercise guide search, the SF map configurations, and the gist-backed
 # visited-status loader on every CI run.
-node --test scripts/coffee-guide-search.test.js scripts/sandwich-map.test.js scripts/visited-status.test.js
+node --test scripts/coffee-guide-search.test.js scripts/hot-chocolate-map.test.js scripts/sandwich-map.test.js scripts/visited-status.test.js
