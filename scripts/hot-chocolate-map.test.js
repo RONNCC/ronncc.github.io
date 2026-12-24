@@ -57,3 +57,14 @@ test("map keeps the hot-chocolate container, SF starting view, and zoom controls
   assert.equal(zoom, 13);
   assert.equal(mapOptions.zoomControl, true);
 });
+
+test("CSP img-src allows bare tile.openstreetmap.org host", () => {
+  const headers = fs.readFileSync(path.join(__dirname, "../_includes/security-headers.html"), "utf8");
+  const imgSrc = headers.match(/img-src ([^;"]+)/);
+  assert.ok(imgSrc, "CSP defines img-src");
+  const tokens = imgSrc[1].trim().split(/\s+/);
+  assert.ok(
+    tokens.includes("https://tile.openstreetmap.org"),
+    "CSP img-src must include https://tile.openstreetmap.org (wildcard *. does not match bare host)"
+  );
+});
