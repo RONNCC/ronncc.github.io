@@ -119,9 +119,9 @@ redirect_from: /2026/hot-chocolate
   </button>
   <div class="hc-left-head">
     <h2>Hot Chocolate Spots</h2>
-    <p class="hc-sub">Best hot chocolate in San Francisco · Eater SF roundup</p>
+    <p class="hc-sub">San Francisco hot chocolate picks · Eater SF roundup + Palo Alto bonus</p>
     <div class="hc-chips">
-      <button class="hc-chip on" data-filter="all">All<span class="hc-ct" id="hcCtAll">11</span></button>
+      <button class="hc-chip on" data-filter="all">All<span class="hc-ct" id="hcCtAll">12</span></button>
       <button class="hc-chip" data-filter="visited">Visited<span class="hc-ct" id="hcCtVisited">3</span></button>
       <button class="hc-chip" data-filter="notyet">Not yet<span class="hc-ct" id="hcCtNotyet">8</span></button>
     </div>
@@ -225,7 +225,13 @@ redirect_from: /2026/hot-chocolate
       status:'notyet', drink:'House hot chocolate',
       note:'Laid-back coffee shop serving bagels and pastries, as well as breakfast sandwiches. Opens 5 AM.',
       addr:'3926 Mission St, San Francisco, CA 94112 · (415) 988-7951',
-      links:[{t:'Eater',u:'https://sf.eater.com/venue/908880/keikos-coffee-shop'}]}
+      links:[{t:'Eater',u:'https://sf.eater.com/venue/908880/keikos-coffee-shop'}]},
+
+    {key:'timothyadams', name:'Timothy Adams Chocolates', nb:'Palo Alto', lat:37.4455397, lng:-122.1607365,
+      status:'unknown', drink:'Valrhona sipping chocolate',
+      note:'A downtown Palo Alto chocolatier with a 6 oz. sipping chocolate menu, from milk chocolate and caramel-like Blond Dulcey to 85% dark.',
+      addr:'539 Bryant St, Palo Alto, CA 94301',
+      links:[{t:'Sipping chocolate menu',u:'https://timothyadamschocolates.com/pages/sipping-chocolate'}]}
   ];
 
   SPOTS.forEach(function(s){ s.defaultStatus = s.status; });
